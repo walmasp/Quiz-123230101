@@ -15,67 +15,101 @@ class _LoginPageState extends State<LoginPage> {
 
   void handleLogin() {
 
-  String username = usernameController.text;
-  String password = passwordController.text;
+    String username = usernameController.text;
+    String password = passwordController.text;
 
-  if (username == "Alma Wulan" && password == "101") {
+    if (username == "Alma Wulan" && password == "101") {
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text("Login berhasil")),
-    );
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Login berhasil")),
+      );
 
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(
-        builder: (context) => const MovieListPage(),
-      ),
-    );
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const MovieListPage(),
+        ),
+      );
 
-  } else {
+    } else {
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text("Login gagal")),
-    );
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Login gagal")),
+      );
 
+    }
   }
-}
 
   @override
   Widget build(BuildContext context) {
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Login"),
-      ),
-
       body: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.symmetric(horizontal: 30),
+
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.center,
+
           children: [
+
+            const Text(
+              "Login",
+              style: TextStyle(
+                fontSize: 32,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+
+            const SizedBox(height: 8),
+
+            const Text(
+              "Welcome back to AlmaLens!",
+              style: TextStyle(
+                color: Colors.grey,
+              ),
+            ),
+
+            const SizedBox(height: 40),
 
             TextField(
               controller: usernameController,
               decoration: const InputDecoration(
                 hintText: "Username",
+                border: OutlineInputBorder(),
               ),
             ),
 
-            const SizedBox(height: 16),
+            const SizedBox(height: 15),
 
             TextField(
               controller: passwordController,
               obscureText: true,
               decoration: const InputDecoration(
                 hintText: "Password",
+                border: OutlineInputBorder(),
               ),
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: 25),
 
-            ElevatedButton(
-              onPressed: handleLogin,
-              child: const Text("Login"),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+
+                style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.grey[300],
+                foregroundColor: Colors.black,
+                padding: const EdgeInsets.symmetric(vertical: 15),
+                elevation: 0,
+                shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.zero,
+                ),
+),
+
+                onPressed: handleLogin,
+                child: const Text("Login"),
+              ),
             )
 
           ],

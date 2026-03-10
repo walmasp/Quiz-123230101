@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
 import '../models/movie_model.dart';
 import 'movie_detail_page.dart';
@@ -12,141 +14,171 @@ class MovieListPage extends StatefulWidget {
 
 class _MovieListPageState extends State<MovieListPage> {
 
-  // menyimpan status Add To List tiap movie
   List<bool> added = List.generate(movieList.length, (index) => false);
 
   @override
   Widget build(BuildContext context) {
 
-    // ignore: deprecated_member_use
     return WillPopScope(
-      onWillPop: () async => false, // disable tombol back
+      onWillPop: () async => false,
 
       child: Scaffold(
         appBar: AppBar(
           title: const Text("Movie List"),
-
           actions: [
-
             IconButton(
               icon: const Icon(Icons.logout),
               onPressed: () {
-
                 Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(
                     builder: (context) => const LoginPage(),
                   ),
                 );
-
               },
             )
-
           ],
         ),
 
-        body: ListView.builder(
-          itemCount: movieList.length,
+        body: Padding(
+          padding: const EdgeInsets.all(16),
 
-          itemBuilder: (context, index) {
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
 
-            final movie = movieList[index];
+            children: [
 
-            return Card(
-              margin: const EdgeInsets.all(10),
+              const Text(
+                "Welcome, Alma Wulan!",
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
 
-              child: Padding(
-                padding: const EdgeInsets.all(10),
+              const SizedBox(height: 16),
 
-                child: Column(
-                  children: [
+              Expanded(
+                child: ListView.builder(
+                  itemCount: movieList.length,
 
-                    InkWell(
-                      onTap: () {
+                  itemBuilder: (context, index) {
 
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => MovieDetailPage(movie: movie),
-                          ),
-                        );
+                    final movie = movieList[index];
 
-                      },
-
-                      child: Row(
-                        children: [
-
-                          Image.network(
-                            movie.imgUrl,
-                            width: 80,
-                          ),
-
-                          const SizedBox(width: 15),
-
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-
-                                Text(
-                                  "${movie.title} (${movie.year})",
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 16,
-                                  ),
-                                ),
-
-                                Text(movie.genre),
-
-                                Row(
-                                  children: [
-                                    const Icon(Icons.star, color: Colors.orange),
-                                    Text("${movie.rating}/10")
-                                  ],
-                                )
-
-                              ],
-                            ),
-                          )
-
-                        ],
+                    return Card(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.zero,
+                        side: BorderSide(color: Colors.grey.shade400),
                       ),
-                    ),
 
-                    const SizedBox(height: 10),
+                      margin: const EdgeInsets.only(bottom: 16),
 
-                    Align(
-                      alignment: Alignment.centerRight,
+                      child: InkWell(
+                        onTap: () {
 
-                      child: OutlinedButton(
-
-                        style: OutlinedButton.styleFrom(
-                          backgroundColor:
-                              added[index] ? Colors.blue : Colors.white,
-
-                          side: BorderSide(
-                            color: added[index] ? Colors.blue : Colors.black,
-                          ),
-                        ),
-
-                        onPressed: () {
-
-                          setState(() {
-                            added[index] = !added[index];
-                          });
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => MovieDetailPage(movie: movie),
+                            ),
+                          );
 
                         },
 
-                        child: const Text("Add to List"),
+                        child: Padding(
+                          padding: const EdgeInsets.all(12),
+
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+
+                            children: [
+
+                              Image.network(
+                                movie.imgUrl,
+                                width: 70,
+                                height: 90,
+                                fit: BoxFit.cover,
+                              ),
+
+                              const SizedBox(width: 12),
+
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+
+                                  children: [
+
+                                    Text(
+                                      "${movie.title} (${movie.year})",
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 16,
+                                      ),
+                                    ),
+
+                                    const SizedBox(height: 4),
+
+                                    Text(
+                                      movie.genre,
+                                      style: const TextStyle(
+                                        color: Colors.grey,
+                                      ),
+                                    ),
+
+                                    const SizedBox(height: 8),
+
+                                    Row(
+                                      children: [
+
+                                        const Icon(
+                                          Icons.star,
+                                          color: Colors.orange,
+                                          size: 18,
+                                        ),
+
+                                        const SizedBox(width: 4),
+
+                                        Text("${movie.rating}/10")
+
+                                      ],
+                                    )
+
+                                  ],
+                                ),
+                              ),
+
+                              IconButton(
+                                icon: Icon(
+                                  added[index]
+                                      ? Icons.bookmark
+                                      : Icons.bookmark_border,
+                                  color: added[index]
+                                      ? Colors.blue
+                                      : Colors.black,
+                                ),
+
+                                onPressed: () {
+
+                                  setState(() {
+                                    added[index] = !added[index];
+                                  });
+
+                                },
+                              )
+
+                            ],
+                          ),
+                        ),
                       ),
-                    )
+                    );
 
-                  ],
+                  },
                 ),
-              ),
-            );
+              )
 
-          },
+            ],
+          ),
         ),
       ),
     );
